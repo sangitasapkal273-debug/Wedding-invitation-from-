@@ -1,0 +1,148 @@
+# Wedding-invitation-from-
+Priti and Sagar 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Priti & Sagar | Wedding</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --pastel-pink: #FCE4EC;
+            --soft-cream: #FFF9F0;
+            --sage-green: #E8F5E9;
+            --rose-gold: #B76E79;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            font-family: 'Playfair Display', serif;
+            background-color: var(--soft-cream);
+            overflow-x: hidden;
+        }
+
+        /* --- ENVELOPE & DOOR SECTION --- */
+        #hero-overlay {
+            position: fixed;
+            inset: 0; z-index: 1000;
+            display: flex; justify-content: center; align-items: center;
+            background: #fff;
+            transition: transform 1.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .mahal-door {
+            width: 50%; height: 100vh;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.3), rgba(255,255,255,0.3)), 
+                        url('https://unsplash.com'); /* Soft aesthetic door */
+            background-size: cover;
+            border: 2px solid var(--pastel-pink);
+            transition: 2s;
+        }
+
+        .wax-stamp {
+            position: absolute; z-index: 1001;
+            width: 90px; height: 90px;
+            background: #e57373; border-radius: 50%;
+            cursor: pointer; display: flex; justify-content: center; align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            font-size: 40px; color: white;
+            border: 3px solid #ef9a9a;
+            animation: bounce 2s infinite;
+        }
+
+        /* --- CONTENT --- */
+        .main-invitation {
+            padding: 80px 20px; text-align: center;
+            opacity: 0; transition: 2.5s;
+            background: url('https://transparenttextures.com');
+        }
+
+        .flower-wallpaper {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-image: url('https://transparenttextures.com'); /* Minimal floral pattern */
+            opacity: 0.3;
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 4rem; color: var(--rose-gold); margin-bottom: 10px; }
+        .details { font-size: 1.1rem; color: #555; line-height: 1.8; margin-top: 20px; }
+
+        .card {
+            max-width: 600px; margin: 40px auto;
+            padding: 30px; border-radius: 15px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid var(--pastel-pink);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .countdown { display: flex; justify-content: center; gap: 15px; margin: 30px 0; font-weight: 300; }
+        .countdown div { background: var(--pastel-pink); padding: 10px 15px; border-radius: 8px; min-width: 60px; }
+
+        /* --- ANIMATIONS --- */
+        @keyframes bounce { 0%, 100% {transform: scale(1);} 50% {transform: scale(1.1);} }
+        .opened-left { transform: translateX(-100%); }
+        .opened-right { transform: translateX(100%); }
+        .fade-in { opacity: 1 !important; }
+    </style>
+</head>
+<body>
+
+    <iframe id="audio" style="display:none" src="https://youtube.com"></iframe>
+
+    <div id="hero-overlay">
+        <div class="wax-stamp" onclick="openInvitation()">🪷</div>
+        <div class="mahal-door" id="door-left"></div>
+        <div class="mahal-door" id="door-right"></div>
+    </div>
+
+    <div class="flower-wallpaper"></div>
+    <div class="main-invitation" id="invitation">
+        <p style="letter-spacing: 3px; color: var(--rose-gold);">SAVE THE DATE</p>
+        <h1>Priti & Sagar</h1>
+        
+        <div class="countdown" id="timer"></div>
+
+        <div class="card">
+            <h3 style="font-family: 'Dancing Script', cursive; font-size: 2rem;">The Wedding Ceremony</h3>
+            <div class="details">
+                3rd May 2026 | 12:35 p.m.<br>
+                Tondapur, Tal. Jamner, Dist. Jalgaon
+            </div>
+            <hr style="width: 50%; border: 0.5px solid #eee; margin: 20px auto;">
+            <h3 style="font-family: 'Dancing Script', cursive; font-size: 2rem;">Haldi Ceremony</h3>
+            <div class="details">
+                2nd May 2026 | 07:00 p.m.
+            </div>
+        </div>
+
+        <div class="card" style="font-style: italic; color: #777;">
+            "A message from Priti & Sagar: We can't wait to share our special day with you in this beautiful, peaceful setting."
+        </div>
+    </div>
+
+    <script>
+        function openInvitation() {
+            var audio = document.getElementById("audio");
+            audio.src += "&autoplay=1";
+            document.getElementById('door-left').classList.add('opened-left');
+            document.getElementById('door-right').classList.add('opened-right');
+            document.querySelector('.wax-stamp').style.display = 'none';
+            setTimeout(() => {
+                document.getElementById('hero-overlay').style.pointerEvents = 'none';
+                document.getElementById('invitation').classList.add('fade-in');
+            }, 1000);
+        }
+
+        const weddingDate = new Date("May 3, 2026 12:35:00").getTime();
+        setInterval(function() {
+            const now = new Date().getTime();
+            const diff = weddingDate - now;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            document.getElementById("timer").innerHTML = `<div>${days}D</div> <div>${hours}H</div> <div>${seconds}S</div>`;
+        }, 1000);
+    </script>
+</body>
+</html>
